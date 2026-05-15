@@ -3,41 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>All-time Härcät - Sarjatilastot</title>
+  <title>All-time Härcät</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Nosifer&display=swap" rel="stylesheet">
 
   <style>
-    /* TAUSTAKUVAN KORJAUS: Oma kerros estää nykimisen ja zoomailun */
-    .fixed-bg {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: url("harc.jpg") center center no-repeat;
-      background-size: cover;
-      z-index: -1;
-      transform: translate3d(0, 0, 0); /* Grafiikkakiihdytys mobiilille */
-    }
-
     body {
       font-family: Arial, sans-serif;
+      background: url("harc.jpg") center/cover fixed;
       color: black;
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
+      margin: 0px;
     }
 
-    /* HEADER */
+    /* HEADER KUVA */
     header {
-      background: url("harc1.jpg") center/cover no-repeat;
-      height: 500px;
-      position: relative;
-      margin: 0 auto;
-      max-width: 1200px;
+  background: url("harc1.jpg") center/cover no-repeat;
+  height: 500px;
+  position: relative;
+  margin: 0 auto;          /* poistaa ylimääräisen tilan headerin ympäriltä */
+  max-width: 1200px;
+
     }
 
+    /* tumma overlay (pro look 🔥) */
     header::after {
       content: "";
       position: absolute;
@@ -48,6 +36,7 @@
       background: rgba(0,0,0,0.5);
     }
 
+    /* PÄÄOTSIKKO */
     .main-title {
       text-align: center;
       font-size: 76px;
@@ -56,7 +45,10 @@
       background: linear-gradient(90deg, red, yellow, black);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-shadow: 0 0 10px rgba(255,0,0,0.7), 0 0 20px rgba(255,100,0,0.5);
+
+      text-shadow:
+        0 0 10px rgba(255,0,0,0.7),
+        0 0 20px rgba(255,100,0,0.5);
     }
 
     .container {
@@ -65,11 +57,50 @@
       margin: auto;
     }
 
+    /* H2 EI HUKU TAUSTAAN */
+    h2 {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 5px 10px;
+      border-radius: 5px;
+      display: inline-block;
+      font-family: 'Metal Mania';
+    }
+    h4 {
+      font-family: 'Metal Mania';
+      font-size: 25px;
+      color: #EE4B2B;
+      
+    }
+    h5 {
+      font-family: 'Arial';
+      font-size: 16px;
+      color: #800080;
+      background: rgba(255, 255, 255, 0.75)
+      
+    }
+    .top3 {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      border-style: solid;
+      text-align: center;
+      color: white;
+      padding: 10px;
+      background: rgba(128,0,128,0.5); /* tumma läpinäkyvä tausta */
+      border-radius: 10px;
+      flex: 1;
+      min-width: 150px;
+
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
       background: #ED8318;
-      margin-bottom: 30px;
     }
 
     th, td {
@@ -80,132 +111,268 @@
 
     th {
       background: #f296eb;
-      cursor: pointer;
-      position: relative;
     }
 
     tr:hover {
       background: #8f4689;
     }
+/* Tee hiirestä selkeä lajittelussa */
+  th {
+    cursor: pointer;           /* Muuttaa kursorin sormen nuoleksi */
+    position: relative;        /* tarvitaan nuolen sijoittamiseen */
+  }
 
-    /* Lajittelunuolet */
-    th.sort-asc::after { content: ' ▲'; font-size: 12px; }
-    th.sort-desc::after { content: ' ▼'; font-size: 12px; }
+  /* Nuoli lajittelusuuntaa varten */
+  th::after {
+    content: '';               /* Ei näy ennen lajittelua */
+    position: absolute;
+    right: 8px;
+    font-size: 12px;
+  }
 
+  th.sort-asc::after {
+    content: '▲';              /* nuoli ylös */
+  }
+
+  th.sort-desc::after {
+    content: '▼';              /* nuoli alas */
+  }
 @media (max-width: 768px) {
-  .container {
-    max-width: 100%; /* Tai haluamasi pikselimäärä */
-    overflow-x: auto; /* TÄMÄ ON TÄRKEÄ: sallii rullauksen säiliön sisällä */
-    padding: 10px;
+
+  header {
+    height: 250px; /* 👈 pienempi header mobiilissa */
+
+  }
+
+  .main-title {
+    font-size: 36px; /* 👈 pienempi otsikko */
+  }
+
+  .top3 {
+    flex-direction: column; /* 👈 kortit allekkain */
+    gap: 10px; /* pienempi väli */
+
+  }
+
+  .card {
+  flex: none;          /* 👈 estää venymisen */
+  width: 100%;         /* 👈 täyttää rivin siististi */
+  max-width: 200px;    /* 👈 EI kasva liian isoksi */
+  margin: 0 auto;      /* 👈 keskittää kortin */
+  padding: 6px 8px;
+  }
+.card h3 {
+    font-size: 14px;  /* 👈 pienempi otsikko */
+    margin: 5px 0;    /* 👈 vähemmän väliä */
+  }
+
+  .card h4 {
+    font-size: 16px;  /* 👈 pienempi piste-teksti */
+    margin: 2px 0;    /* 👈 tiiviimpi */
   }
 
   table {
-    width: 100%; 
-    /* Jos haluat, että teksti rivittyy aggressiivisemmin: */
-    table-layout: auto; 
+    font-size: 12px; /* 👈 ettei mene yli ruudun */
+  }
+
+  th, td {
+    padding: 6px;
   }
 }
+.center-link {
+  display: flex;
+  justify-content: center; /* keskittää vaakasuunnassa */
+  margin: 0;               /* poista ylimääräinen väli alapuolelta */
+  padding-top: 10px;       /* halutessasi pieni väli ylhäältä */
+}
 
-    .center-link {
-      display: flex;
-      justify-content: center;
-      padding: 15px 0;
-    }
-    
-    .center-link h5 {
-      font-family: 'Arial';
-      font-size: 16px;
-      color: #800080;
-      background: rgba(255, 255, 255, 0.75);
-      padding: 3px 6px;
-      margin: 0;
-    }
+.center-link h2 {
+  background: rgba(255, 255, 255, 0.6); /* voit säätää läpinäkyvyyttä */
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-family: 'Metal Mania';
+  display: inline-block; /* säilyttää h2:n muodon */
+}
 
-    .center-link a {
-      color: inherit;
-      text-decoration: none;
-    }
+.center-link h2 a {
+  color: inherit;
+  text-decoration: none;
+}
   </style>
 </head>
 
 <body>
-  <div class="fixed-bg"></div>
+<div class="center-link">
+  <h5>
+    <a href="index.html" style="color: inherit; text-decoration: none;">
+      📊 Siirry pelaajatilastoihin
+    </a>
+  </h5>
+</div>
+<header></header>
 
-  <div class="center-link">
-    <h5>
-      <a href="index.html">📊 Siirry pelaajatilastoihin</a>
-    </h5>
-  </div>
+<h1 class="main-title">Sarjatilastot</h1>
 
-  <header></header>
+<p style="font-size:12px; color:#FFFFFF; text-align:center;">*n/a = Pudotuspelejä ei pelattu covidin takia.</p>
 
-  <h1 class="main-title">Sarjatilastot</h1>
+<div class="container">
 
-  <p style="font-size:12px; color:#FFFFFF; text-align:center; font-weight: bold; text-shadow: 1px 1px 2px #000;">
-    *n/a = Pudotuspelejä ei pelattu covidin takia.
-  </p>
+  <table id="statsTable">
+    <thead>
+      <tr>
+        <th>Kausi</th>
+        <th>Sarjataso</th>
+        <th>Alkusarjasijoitus</th>
+	<th>Runkosarjasijoitus</th>
+        <th>Lopullinen sijoitus</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>2012-2013</td>
+        <td>Harraste Ilta Kevyt Ultralight</td>
+        <td></td>
+        <td>5.</td>
+        <td>-</td>
+      </tr>
+      <tr>
+        <td>2013-2014</td>
+        <td>Harraste Ilta Kevyt Ultralight</td>
+        <td>2.</td>
+	<td>1.</td>
+        <td>2.</td>
+      </tr>
+      <tr>
+        <td>2014-2015</td>
+        <td>Harraste Ilta Kevyt Ultralight</td>
+        <td>1.</td>
+        <td>2.</td>
+        <td>2.</td>
+      </tr>
+      <tr>
+        <td>2015-2016</td>
+        <td>Harraste Ilta Kevyt</td>
+        <td>3.</td>
+        <td>6.</td>
+        <td>3.</td>
+      </tr>
+      <tr>
+        <td>2016-2017</td>
+        <td>Harraste Ilta Kevyt</td>
+        <td>2.</td>
+        <td>5.</td>
+        <td>-</td>
+      </tr>
+      <tr>
+        <td>2017-2018</td>
+        <td>Harraste Ilta Kevyt</td>
+        <td>1.</td>
+        <td>6.</td>
+        <td>-</td>
+      </tr>
+      <tr>
+        <td>2018-2019</td>
+        <td>Harraste Ilta Kevyt</td>
+        <td></td>
+        <td>3.</td>
+        <td>2.</td>
+      </tr>
+      <tr>
+        <td>2019-2020</td>
+        <td>Harraste Ilta Kevyt</td>
+        <td></td>
+        <td>4.</td>
+        <td>n/a</td>
+      </tr>
+      <tr>
+        <td>2020-2021</td>
+        <td>Harraste Ilta Kevyt</td>
+        <td></td>
+        <td>4.</td>
+        <td>n/a</td>
+      </tr>
+      <tr>
+        <td>2021-2022</td>
+        <td>Harraste Ilta Kevyt</td>
+        <td></td>
+        <td>🥇</td>
+        <td>n/a</td>
+      </tr>
+      <tr>
+        <td>2022-2023</td>
+        <td>Harraste Ilta Kevyt</td>
+        <td></td>
+        <td>1.</td>
+        <td>4.</td>
+      </tr>
+      <tr>
+        <td>2023-2024</td>
+        <td>Stadi-Liiga</td>
+        <td></td>
+        <td>3.</td>
+        <td>4.</td>
+      </tr>
+      <tr>
+        <td>2024-2025</td>
+        <td>Stadi-Liiga</td>
+        <td></td>
+        <td>8.</td>
+        <td>-</td>
+      </tr>
+      <tr>
+        <td>2025-2026</td>
+        <td>Stadi-Liiga</td>
+        <td></td>
+        <td>3.</td>
+        <td>3.</td>
+      </tr>
+ 
+    </tbody>
+  </table>
 
-  <div class="container">
-    <table id="statsTable">
-      <thead>
-        <tr>
-          <th>Kausi</th>
-          <th>Sarjataso</th>
-          <th>Alkusarja</th>
-          <th>Runkosarja</th>
-          <th>Lopullinen</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>2012-2013</td><td>Harraste Ilta Kevyt Ultralight</td><td></td><td>5.</td><td>-</td></tr>
-        <tr><td>2013-2014</td><td>Harraste Ilta Kevyt Ultralight</td><td>2.</td><td>1.</td><td>2.</td></tr>
-        <tr><td>2014-2015</td><td>Harraste Ilta Kevyt Ultralight</td><td>1.</td><td>2.</td><td>2.</td></tr>
-        <tr><td>2015-2016</td><td>Harraste Ilta Kevyt</td><td>3.</td><td>6.</td><td>3.</td></tr>
-        <tr><td>2016-2017</td><td>Harraste Ilta Kevyt</td><td>2.</td><td>5.</td><td>-</td></tr>
-        <tr><td>2017-2018</td><td>Harraste Ilta Kevyt</td><td>1.</td><td>6.</td><td>-</td></tr>
-        <tr><td>2018-2019</td><td>Harraste Ilta Kevyt</td><td></td><td>3.</td><td>2.</td></tr>
-        <tr><td>2019-2020</td><td>Harraste Ilta Kevyt</td><td></td><td>4.</td><td>n/a</td></tr>
-        <tr><td>2020-2021</td><td>Harraste Ilta Kevyt</td><td></td><td>4.</td><td>n/a</td></tr>
-        <tr><td>2021-2022</td><td>Harraste Ilta Kevyt</td><td></td><td>🥇</td><td>n/a</td></tr>
-        <tr><td>2022-2023</td><td>Harraste Ilta Kevyt</td><td></td><td>1.</td><td>4.</td></tr>
-        <tr><td>2023-2024</td><td>Stadi-Liiga</td><td></td><td>3.</td><td>4.</td></tr>
-        <tr><td>2024-2025</td><td>Stadi-Liiga</td><td></td><td>8.</td><td>-</td></tr>
-        <tr><td>2025-2026</td><td>Stadi-Liiga</td><td></td><td>3.</td><td>3.</td></tr>
-      </tbody>
-    </table>
-  </div>
+</div>
 
-  <script>
-    const table = document.getElementById('statsTable');
-    const headers = table.querySelectorAll('th');
-    const tbody = table.querySelector('tbody');
 
-    headers.forEach((header, index) => {
-      header.addEventListener('click', () => {
-        const rows = Array.from(tbody.querySelectorAll('tr'));
-        
-        const sortedRows = rows.sort((a, b) => {
-          const aText = a.children[index].textContent.trim();
-          const bText = b.children[index].textContent.trim();
-          
-          // Yksinkertainen lajittelu (teksti tai numero)
-          if (!isNaN(parseFloat(aText)) && !isNaN(parseFloat(bText))) {
-            return parseFloat(aText) - parseFloat(bText);
-          }
+
+<script>
+  const table = document.getElementById('statsTable');
+  const headers = table.querySelectorAll('th');
+  const tbody = table.querySelector('tbody');
+
+  headers.forEach((header, index) => {
+    header.addEventListener('click', () => {
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      const isNumeric = index !== 0; // ensimmäinen sarake on teksti
+      const sortedRows = rows.sort((a, b) => {
+        const aText = a.children[index].textContent.trim();
+        const bText = b.children[index].textContent.trim();
+        if (isNumeric) {
+          return parseFloat(aText) - parseFloat(bText);
+        } else {
           return aText.localeCompare(bText);
-        });
-
-        if (header.asc === undefined) header.asc = true;
-        header.asc = !header.asc;
-        if (!header.asc) sortedRows.reverse();
-
-        tbody.innerHTML = '';
-        sortedRows.forEach(row => tbody.appendChild(row));
-
-        headers.forEach(h => h.classList.remove('sort-asc', 'sort-desc'));
-        header.classList.add(header.asc ? 'sort-asc' : 'sort-desc');
+        }
       });
+
+      // Toggle järjestystä
+      if(header.asc === undefined) header.asc = true;
+      header.asc = !header.asc;
+      if(!header.asc) sortedRows.reverse();
+
+      // Poista vanhat rivit
+      tbody.innerHTML = '';
+      sortedRows.forEach(row => tbody.appendChild(row));
+
+      // Poista muista sarakkeista lajitteluluokat
+      headers.forEach(h => h.classList.remove('sort-asc', 'sort-desc'));
+
+      // Lisää uusi luokka lajittelusuunnasta
+      if(header.asc) {
+        header.classList.add('sort-asc');
+      } else {
+        header.classList.add('sort-desc');
+      }
     });
-  </script>
+  });
+</script>
 </body>
 </html>
