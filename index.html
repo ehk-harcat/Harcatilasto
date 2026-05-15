@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All-time Härcät</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Nosifer&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url("harc.jpg") center/cover fixed;
+      color: black;
+      margin: 0px;
+    }
+
+    /* HEADER KUVA */
+    header {
+  background: url("harc1.jpg") center/cover no-repeat;
+  height: 500px;
+  position: relative;
+  margin: 0 auto;          /* poistaa ylimääräisen tilan headerin ympäriltä */
+  max-width: 1200px;
+
+    }
+
+    /* tumma overlay (pro look 🔥) */
+    header::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.2);
+    }
+
+    /* PÄÄOTSIKKO */
+    .main-title {
+      text-align: center;
+      font-size: 76px;
+      font-family: 'Metal Mania';
+      margin: 30px 0;
+      background: linear-gradient(90deg, red, yellow, black);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+
+      text-shadow:
+        0 0 10px rgba(255,0,0,0.7),
+        0 0 20px rgba(255,100,0,0.5);
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    /* H2 EI HUKU TAUSTAAN */
+    h2 {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 5px 10px;
+      border-radius: 5px;
+      display: inline-block;
+      font-family: 'Metal Mania';
+    }
+    h4 {
+      font-family: 'Metal Mania';
+      font-size: 25px;
+      color: #EE4B2B;
+      
+    }
+    h5 {
+      font-family: 'Arial';
+      font-size: 16px;
+      color: #800080;
+      background: rgba(255, 255, 255, 0.75)
+      
+    }
+    .top3 {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      border-style: solid;
+      text-align: center;
+      color: white;
+      padding: 10px;
+      background: rgba(128,0,128,0.5); /* tumma läpinäkyvä tausta */
+      border-radius: 10px;
+      flex: 1;
+      min-width: 150px;
+
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ED8318;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #334155;
+      text-align: center;
+    }
+
+    th {
+      background: #f296eb;
+    }
+
+    tr:hover {
+      background: #8f4689;
+    }
+/* Tee hiirestä selkeä lajittelussa */
+  th {
+    cursor: pointer;           /* Muuttaa kursorin sormen nuoleksi */
+    position: relative;        /* tarvitaan nuolen sijoittamiseen */
+  }
+
+  /* Nuoli lajittelusuuntaa varten */
+  th::after {
+    content: '';               /* Ei näy ennen lajittelua */
+    position: absolute;
+    right: 8px;
+    font-size: 12px;
+  }
+
+  th.sort-asc::after {
+    content: '▲';              /* nuoli ylös */
+  }
+
+  th.sort-desc::after {
+    content: '▼';              /* nuoli alas */
+th.sort-asc,
+th.sort-desc {
+  text-decoration: underline;
+  color: #000; /* tai vaikka kirkkaampi väri esim. #ff0000 */
+  font-weight: bold;
+}
+  }
+@media (max-width: 768px) {
+
+  header {
+    height: 250px; /* 👈 pienempi header mobiilissa */
+
+
+  }
+
+  .main-title {
+    font-size: 36px; /* 👈 pienempi otsikko */
+  }
+
+  .top3 {
+    flex-direction: column; /* 👈 kortit allekkain */
+    gap: 10px; /* pienempi väli */
+
+  }
+
+  .card {
+  flex: none;          /* 👈 estää venymisen */
+  width: 100%;         /* 👈 täyttää rivin siististi */
+  max-width: 200px;    /* 👈 EI kasva liian isoksi */
+  margin: 0 auto;      /* 👈 keskittää kortin */
+  padding: 6px 8px;
+  }
+.card h3 {
+    font-size: 14px;  /* 👈 pienempi otsikko */
+    margin: 5px 0;    /* 👈 vähemmän väliä */
+  }
+
+  .card h4 {
+    font-size: 16px;  /* 👈 pienempi piste-teksti */
+    margin: 2px 0;    /* 👈 tiiviimpi */
+  }
+
+  table {
+    font-size: 12px; /* 👈 ettei mene yli ruudun */
+  }
+
+  th, td {
+    padding: 6px;
+  }
+}
+.center-link {
+  display: flex;
+  justify-content: center; /* keskittää vaakasuunnassa */
+  margin: 0;               /* poista ylimääräinen väli alapuolelta */
+  padding-top: 10px;       /* halutessasi pieni väli ylhäältä */
+}
+
+.center-link h2 {
+  background: rgba(255, 255, 255, 0.6); /* voit säätää läpinäkyvyyttä */
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-family: 'Metal Mania';
+  display: inline-block; /* säilyttää h2:n muodon */
+}
+
+.center-link h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+  </style>
+</head>
+
+<body>
+<div class="center-link">
+  <h5>
+    <a href="joukkueet.html" style="color: inherit; text-decoration: none;">
+      📊 Siirry joukkuetilastoihin
+    </a>
+  </h5>
+</div>
+<header></header>
+
+<h1 class="main-title">Härcien kaikkien aikojen tilastot</h1>
+
+<div class="container">
+
+  <h2>🐂 Top 5 tehohärcät</h2>
+
+  <div class="top3">
+    <div class="card">
+      <h3>🥉 Pekka<br> Rousi</h3>
+      <h4>Pisteet: 272</h4>
+    </div>
+
+    <div class="card">
+      <h3>🥉 Jarno Luotonen</h3>
+      <h4>Pisteet: 196</h4>
+    </div>
+
+    <div class="card">
+      <h3>🥉 Miikka Leskinen</h3>
+      <h4>Pisteet: 189</h4>
+    </div>
+
+    <div class="card">
+      <h3>🥉 Iiro Uusipulkamo</h3>
+      <h4>Pisteet: 186</h4></p>
+    </div>
+
+
+
+    <div class="card">
+      <h3>🥉 Okkonen Eelis</h3>
+      <h4>Pisteet: 170</h4>
+    </div>
+  </div>
+
+
+<div class="container">
+
+  <h2>📊 All-time Härcät</h2>
+<input type="text" id="playerSearch" placeholder="🔍 Hae pelaajaa...🐂" 
+style="margin-bottom:10px; padding:8px; width:100%; max-width:300px;">
+  <table id="statsTable">
+    <thead>
+      <tr>
+        <th>Härcä</th>
+        <th>Ottelut</th>
+        <th>Maalit</th>
+        <th>Syötöt</th>
+        <th>Pisteet</th>
+        <th>PPG</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Luotonen Jarno</td>
+        <td>177</td>
+        <td>72</td>
+        <td>124</td>
+        <td>196</td>
+        <td>1.11</td>
+      </tr>
+      <tr>
+        <td>Rousi Pekka</td>
+        <td>164</td>
+        <td>121</td>
+        <td>151</td>
+        <td>272</td>
+        <td>1.66</td>
+      </tr>
+      <tr>
+        <td>Nordin Reino</td>
+        <td>146</td>
+        <td>41</td>
+        <td>50</td>
+        <td>91</td>
+        <td>0.62</td>
+      </tr>
+      <tr>
+        <td>Pipinen Lauri</td>
+        <td>115</td>
+        <td>25</td>
+        <td>65</td>
+        <td>90</td>
+        <td>0.78</td>
+      </tr>
+      <tr>
+        <td>Leskinen Miikka</td>
+        <td>110</td>
+        <td>88</td>
+        <td>101</td>
+        <td>189</td>
+        <td>1.72</td>
+      </tr>
+      <tr>
+        <td>Uusipulkamo Iiro</td>
+        <td>105</td>
+        <td>90</td>
+        <td>96</td>
+        <td>186</td>
+        <td>1.77</td>
+      </tr>
+      <tr>
+        <td>Uusitalo Ari-Pekka</td>
+        <td>95</td>
+        <td>21</td>
+        <td>23</td>
+        <td>44</td>
+        <td>0.46</td>
+      </tr>
+      <tr>
+        <td>Niskanen Sakari</td>
+        <td>92</td>
+        <td>54</td>
+        <td>36</td>
+        <td>90</td>
+        <td>0.98</td>
+      </tr>
+      <tr>
+        <td>Tawast Tommi</td>
+        <td>91</td>
+        <td>7</td>
+        <td>32</td>
+        <td>39</td>
+        <td>0.43</td>
+      </tr>
+      <tr>
+        <td>Selin Didier</td>
+        <td>87</td>
+        <td>6</td>
+        <td>24</td>
+        <td>26</td>
+        <td>0.34</td>
+      </tr>
+      <tr>
+        <td>Okkonen Eelis</td>
+        <td>80</td>
+        <td>83</td>
+        <td>87</td>
+        <td>170</td>
+        <td>2.13</td>
+      </tr>
+      <tr>
+        <td>Muurimäki Peter</td>
+        <td>75</td>
+        <td>18</td>
+        <td>25</td>
+        <td>43</td>
+        <td>0.57</td>
+      </tr>
+      <tr>
+        <td>Pentikäinen Matti</td>
+        <td>75</td>
+        <td>6</td>
+        <td>27</td>
+        <td>33</td>
+        <td>0.44</td>
+      </tr>
+      <tr>
+        <td>Tapioharju Paavo</td>
+        <td>75</td>
+        <td>51</td>
+        <td>48</td>
+        <td>99</td>
+        <td>1.32</td>
+      </tr>
+      <tr>
+        <td>Tapioharju Pentti</td>
+        <td>75</td>
+        <td>54</td>
+        <td>76</td>
+        <td>130</td>
+        <td>1.73</td>
+      </tr>
+      <tr>
+        <td>Kalliomaa Tuomas</td>
+        <td>69</td>
+        <td>60</td>
+        <td>63</td>
+        <td>123</td>
+        <td>1.78</td>
+      </tr>
+      <tr>
+        <td>Rikkonen Simo</td>
+        <td>69</td>
+        <td>16</td>
+        <td>41</td>
+        <td>57</td>
+        <td>0.83</td>
+      </tr>
+      <tr>
+        <td>Airas Toni</td>
+        <td>67</td>
+        <td>75</td>
+        <td>82</td>
+        <td>157</td>
+        <td>2.34</td>
+      </tr>
+      <tr>
+        <td>Hakaste Joonas</td>
+        <td>67</td>
+        <td>16</td>
+        <td>25</td>
+        <td>41</td>
+        <td>0.61</td>
+      </tr>
+      <tr>
+        <td>Jämsen Kalle</td>
+        <td>58</td>
+        <td>31</td>
+        <td>19</td>
+        <td>50</td>
+        <td>0.86</td>
+      </tr>
+      <tr>
+        <td>Maksimainen Johannes</td>
+        <td>53</td>
+        <td>14</td>
+        <td>25</td>
+        <td>39</td>
+        <td>0.74</td>
+      </tr>
+      <tr>
+        <td>Korhonen Jami</td>
+        <td>51</td>
+        <td>31</td>
+        <td>16</td>
+        <td>47</td>
+        <td>0.92</td>
+      </tr>
+      <tr>
+        <td>Aimola Jussi</td>
+        <td>48</td>
+        <td>13</td>
+        <td>20</td>
+        <td>33</td>
+        <td>0.69</td>
+      </tr>
+      <tr>
+        <td>Laakkonen Vilho</td>
+        <td>47</td>
+        <td>8</td>
+        <td>16</td>
+        <td>24</td>
+        <td>0.51</td>
+      </tr>
+      <tr>
+        <td>Korhonen Teemu</td>
+        <td>44</td>
+        <td>10</td>
+        <td>18</td>
+        <td>28</td>
+        <td>0.64</td>
+      </tr>
+      <tr>
+        <td>Pursiainen Ahti</td>
+        <td>44</td>
+        <td>18</td>
+        <td>41</td>
+        <td>59</td>
+        <td>1.34</td>
+      </tr>
+      <tr>
+        <td>Simula Samuli</td>
+        <td>43</td>
+        <td>6</td>
+        <td>9</td>
+        <td>15</td>
+        <td>0.35</td>
+      </tr>
+      <tr>
+        <td>Erkinharju Santeri</td>
+        <td>42</td>
+        <td>16</td>
+        <td>33</td>
+        <td>49</td>
+        <td>1.17</td>
+      </tr>
+      <tr>
+        <td>Kauppi Niklas</td>
+        <td>42</td>
+        <td>11</td>
+        <td>19</td>
+        <td>30</td>
+        <td>0.71</td>
+      </tr>
+      <tr>
+        <td>Viljanen Mikko</td>
+        <td>41</td>
+        <td>6</td>
+        <td>12</td>
+        <td>18</td>
+        <td>0.44</td>
+      </tr>
+      <tr>
+        <td>Ellilä Ilkka</td>
+        <td>36</td>
+        <td>2</td>
+        <td>6</td>
+        <td>8</td>
+        <td>0.22</td>
+      </tr>
+      <tr>
+        <td>Leskinen Tuukka</td>
+        <td>31</td>
+        <td>16</td>
+        <td>24</td>
+        <td>40</td>
+        <td>1.29</td>
+      </tr>
+      <tr>
+        <td>Jäntti Rane</td>
+        <td>29</td>
+        <td>17</td>
+        <td>28</td>
+        <td>45</td>
+        <td>1.55</td>
+      </tr>
+      <tr>
+        <td>Varha Mauritz</td>
+        <td>29</td>
+        <td>7</td>
+        <td>15</td>
+        <td>22</td>
+        <td>0.76</td>
+      </tr>
+      <tr>
+        <td>Pehu-Lehtonen Lauri</td>
+        <td>27</td>
+        <td>1</td>
+        <td>15</td>
+        <td>16</td>
+        <td>0.59</td>
+      </tr>
+      <tr>
+        <td>Niskanen Elias</td>
+        <td>26</td>
+        <td>7</td>
+        <td>4</td>
+        <td>11</td>
+        <td>0.42</td>
+      </tr>
+      <tr>
+        <td>Lusa Junnu</td>
+        <td>21</td>
+        <td>1</td>
+        <td>2</td>
+        <td>3</td>
+        <td>0.14</td>
+      </tr>
+
+      <tr>
+        <td>Malmi Joni</td>
+        <td>21</td>
+        <td>8</td>
+        <td>7</td>
+        <td>15</td>
+        <td>0.71</td>
+      </tr>
+      <tr>
+        <td>Asunta Antti</td>
+        <td>20</td>
+        <td>1</td>
+        <td>3</td>
+        <td>2</td>
+        <td>0.20</td>
+      </tr>
+      <tr>
+        <td>Hietakangas Jaakko</td>
+        <td>20</td>
+        <td>1</td>
+        <td>1</td>
+        <td>2</td>
+        <td>0.10</td>
+      </tr>
+      <tr>
+        <td>Niiranen Sami</td>
+        <td>20</td>
+        <td>10</td>
+        <td>18</td>
+        <td>28</td>
+        <td>1.40</td>
+      </tr>
+      <tr>
+        <td>Palmari Kristian</td>
+        <td>19</td>
+        <td>0</td>
+        <td>3</td>
+        <td>3</td>
+        <td>0.16</td>
+      </tr>
+      <tr>
+        <td>Kalaoja Oki</td>
+        <td>14</td>
+        <td>10</td>
+        <td>7</td>
+        <td>17</td>
+        <td>1.21</td>
+      </tr>
+      <tr>
+        <td>Lindberg Aki</td>
+        <td>14</td>
+        <td>2</td>
+        <td>6</td>
+        <td>8</td>
+        <td>0.57</td>
+      </tr>
+      <tr>
+        <td>Saksi Henri</td>
+        <td>13</td>
+        <td>1</td>
+        <td>3</td>
+        <td>4</td>
+        <td>0.31</td>
+      </tr>
+      <tr>
+        <td>Nives Matti</td>
+        <td>12</td>
+        <td>4</td>
+        <td>8</td>
+        <td>12</td>
+        <td>1.00</td>
+      </tr>
+      <tr>
+        <td>Kinnunen Antti</td>
+        <td>11</td>
+        <td>5</td>
+        <td>4</td>
+        <td>9</td>
+        <td>0.82</td>
+      </tr>
+      <tr>
+        <td>Siltamies Marko</td>
+        <td>11</td>
+        <td>3</td>
+        <td>1</td>
+        <td>4</td>
+        <td>0.36</td>
+      </tr>
+      <tr>
+        <td>Ruikka Joona</td>
+        <td>10</td>
+        <td>4</td>
+        <td>3</td>
+        <td>7</td>
+        <td>0.70</td>
+      </tr>
+      <tr>
+        <td>Särkelä Elina</td>
+        <td>10</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0.00</td>
+      </tr>
+      <tr>
+        <td>Koskela Sami</td>
+        <td>9</td>
+        <td>7</td>
+        <td>15</td>
+        <td>22</td>
+        <td>2.44</td>
+      </tr>
+      <tr>
+        <td>Mustikainen Olli</td>
+        <td>9</td>
+        <td>2</td>
+        <td>2</td>
+        <td>4</td>
+        <td>0.44</td>
+      </tr>
+      <tr>
+        <td>Remling Sacha</td>
+        <td>9</td>
+        <td>3</td>
+        <td>1</td>
+        <td>4</td>
+        <td>0.44</td>
+      </tr>
+      <tr>
+        <td>Kolehmainen Arto</td>
+        <td>8</td>
+        <td>2</td>
+        <td>1</td>
+        <td>3</td>
+        <td>0.38</td>
+      </tr>
+      <tr>
+        <td>Nuutinen Jussi</td>
+        <td>6</td>
+        <td>1</td>
+        <td>1</td>
+        <td>2</td>
+        <td>0.33</td>
+      </tr>
+      <tr>
+        <td>Ohtamaa Aleksi</td>
+        <td>6</td>
+        <td>3</td>
+        <td>4</td>
+        <td>7</td>
+        <td>1.17</td>
+      </tr>
+      <tr>
+        <td>Wainio Jyri</td>
+        <td>6</td>
+        <td>0</td>
+        <td>1</td>
+        <td>1</td>
+        <td>0.17</td>
+      </tr>
+      <tr>
+        <td>Heikkilä Eino</td>
+        <td>5</td>
+        <td>2</td>
+        <td>3</td>
+        <td>5</td>
+        <td>1.00</td>
+      </tr>
+      <tr>
+        <td>Mäkelä Patrik</td>
+        <td>5</td>
+        <td>2</td>
+        <td>3</td>
+        <td>5</td>
+        <td>1.00</td>
+      </tr>
+      <tr>
+        <td>Heikkilä Pauli</td>
+        <td>4</td>
+        <td>1</td>
+        <td>0</td>
+        <td>1</td>
+        <td>0.25</td>
+      </tr>
+      <tr>
+        <td>Väliniemi Kimmo</td>
+        <td>4</td>
+        <td>0</td>
+        <td>1</td>
+        <td>1</td>
+        <td>0.25</td>
+      </tr>
+      <tr>
+        <td>Järvi Tuomo</td>
+        <td>3</td>
+        <td>0</td>
+        <td>1</td>
+        <td>1</td>
+        <td>0.33</td>
+      </tr>
+      <tr>
+        <td>Kääriäinen Mikko</td>
+        <td>3</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0.00</td>
+      </tr>
+      <tr>
+        <td>Kinnunen Ville</td>
+        <td>3</td>
+        <td>0</td>
+        <td>3</td>
+        <td>3</td>
+        <td>1.00</td>
+      </tr>
+      <tr>
+        <td>Jäntti Hermanni</td>
+        <td>2</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0.00</td>
+      </tr>
+      <tr>
+        <td>Rantalainen Vesa</td>
+        <td>2</td>
+        <td>1</td>
+        <td>4</td>
+        <td>5</td>
+        <td>2.50</td>
+      </tr>
+      <tr>
+        <td>Välikangas Sami</td>
+        <td>2</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0.00</td>
+      </tr>
+
+ 
+    </tbody>
+  </table>
+
+</div>
+
+<div class="container">
+
+
+  <table id="statsTable">
+    <thead>
+      <tr>
+        <th>MV-Härcä</th>
+        <th>Ottelut</th>
+        <th>Torj.%</th>
+        <th>Maalit</th>
+        <th>Syötöt</th>
+        <th>Pisteet</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Rousi Markus</td>
+        <td>88</td>
+        <td>86.67</td>
+        <td>1</td>
+        <td>12</td>
+        <td>13</td>
+      </tr>
+      <tr>
+        <td>Hjerppe Esa</td>
+        <td>53</td>
+        <td>84.21</td>
+        <td>0</td>
+        <td>10</td>
+        <td>10</td>
+      </tr>
+     <tr>
+        <td>Viljanen Miikka</td>
+        <td>52</td>
+        <td>86.85</td>
+        <td>0</td>
+        <td>4</td>
+        <td>4</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+</div>
+
+<script>
+  const table = document.getElementById('statsTable');
+  const headers = table.querySelectorAll('th');
+  const tbody = table.querySelector('tbody');
+
+  headers.forEach((header, index) => {
+    header.addEventListener('click', () => {
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      const isNumeric = index !== 0; // ensimmäinen sarake on teksti
+      const sortedRows = rows.sort((a, b) => {
+        const aText = a.children[index].textContent.trim();
+        const bText = b.children[index].textContent.trim();
+        if (isNumeric) {
+          return parseFloat(aText) - parseFloat(bText);
+        } else {
+          return aText.localeCompare(bText);
+        }
+      });
+
+      // Toggle järjestystä
+      if(header.asc === undefined) header.asc = true;
+      header.asc = !header.asc;
+      if(!header.asc) sortedRows.reverse();
+
+      // Poista vanhat rivit
+      tbody.innerHTML = '';
+      sortedRows.forEach(row => tbody.appendChild(row));
+
+      // Poista muista sarakkeista lajitteluluokat
+      headers.forEach(h => h.classList.remove('sort-asc', 'sort-desc'));
+
+      // Lisää uusi luokka lajittelusuunnasta
+      if(header.asc) {
+        header.classList.add('sort-asc');
+      } else {
+        header.classList.add('sort-desc');
+      }
+    });
+  });
+</script>
+<script>
+const searchInput = document.getElementById('playerSearch');
+
+searchInput.addEventListener('keyup', () => {
+  const filter = searchInput.value.toLowerCase();
+  const rows = tbody.querySelectorAll('tr');
+
+  rows.forEach(row => {
+    const name = row.children[0].textContent.toLowerCase();
+
+    if (name.includes(filter)) {
+      row.style.display = '';
+    } else {
+      row.style.display = 'none';
+    }
+  });
+});
+</script>
+</body>
+</html>
